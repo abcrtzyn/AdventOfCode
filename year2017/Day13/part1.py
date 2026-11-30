@@ -9,7 +9,7 @@ rule = re.compile('(\\d+): (\\d+)')
 penalty = 0
 
 with open('Day13/input.txt') as f:
-    for line in f.readlines():
+    for line in f:
         mat = rule.match(line)
         if mat is None:
             print('could not match line')
@@ -18,4 +18,4 @@ with open('Day13/input.txt') as f:
         if int(mat.group(1)) % (2*int(mat.group(2))-2) == 0:
             penalty += int(mat.group(1)) * int(mat.group(2))
 
-print(penalty)
+print('Part 1:',penalty)
