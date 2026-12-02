@@ -18,7 +18,7 @@ Year, Day, Stars, Status, Python, APL, Haskell, None
 2015,  17,     2,   done, 1,0,0,0
 2015,  18,     2,   done, 0,1,0,0
 2015,  19,     2,   done, 1,0,0,0
-2015,  20,     2,   work, 1,1,0,0
+2015,  20,     2,   done, 1,0,0,0
 2015,  21,     2,   done, 0,1,0,0
 2015,  22,     2,   done, 1,0,0,0
 2015,  23,     2,   done, 1,0,0,0
@@ -261,3 +261,4 @@ Year, Day, Stars, Status, Python, APL, Haskell, None
 2025,  10,     2,   done, 1,0,0,0
 2025,  11,     2,   done, 1,0,0,0
 2025,  12,     2,   done, 1,0,0,0
+2026,   1,     2,   done, 0,1,0,0
