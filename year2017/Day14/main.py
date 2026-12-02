@@ -1,8 +1,9 @@
 
-from typing import List, Set, Tuple
+from itertools import product
+from typing import Tuple
 
+from python_utils.graph_traversals.connected_components import count_components
 from year2017.Day10.main import knothash
-
 
 with open('Day14/input.txt') as f:
     KEY = f.readline().strip()
@@ -22,6 +23,7 @@ for row in grid:
         
 print('Part 1:',count)
 
+# # print the grid if you want
 # for line in grid:
 #     print(f'{line:0128b}')
 # exit()
@@ -36,34 +38,20 @@ def is_used(x:int,y:int):
     return c != 0
 
 
-seen: Set[Tuple[int,int]] = set()
-
-def connect(x: int,y: int):
-    stack: List[Tuple[int,int]] = [(x,y)]
-    while len(stack) > 0:
-        e = stack.pop()
-        seen.add(e)
-        # add each neighbor to the queue
-        for xof,yof in [(0,1),(0,-1),(1,0),(-1,0)]:
-            neighbor = (e[0]+xof,e[1]+yof)
-            if neighbor[0] < 0 or neighbor[1] < 0 or neighbor[0] >= 128 or neighbor[1] >= 128:
-                continue
-            if neighbor in seen:
-                continue
-            if is_used(neighbor[0],neighbor[1]):
-                stack.append(neighbor)
-
-
-
-section_count = 0
-
-for i in range(128):
-    for j in range(128):
-        if (i,j) in seen:
+def neighbor(node: Tuple[int,int]):
+    for xof,yof in [(0,1),(0,-1),(1,0),(-1,0)]:
+        neighbor = (node[0]+xof,node[1]+yof)
+        if neighbor[0] < 0 or neighbor[1] < 0 or neighbor[0] >= 128 or neighbor[1] >= 128:
             continue
-        if is_used(i,j):
-            # put together a connected section
-            connect(i,j)
-            section_count += 1
+        if not is_used(neighbor[0],neighbor[1]):
+            continue
+        # is a neighbor if it is on the grid and it is used
+        yield neighbor
 
-print('Part 2:',section_count)
+# get all cells that are actually used cells
+all_nodes = filter(lambda a: is_used(*a),product(range(128),range(128)))
+
+# using the set of all nodes, get the list of connected components
+components = count_components(set(all_nodes),neighbor)
+
+print('Part 2:',components)
