@@ -7,13 +7,14 @@
 # then run the program with the year as an argument
 
 
-from datetime import date
+from datetime import datetime
 import os
 import sys
 
 import time
 import urllib.request
 import urllib.error
+from zoneinfo import ZoneInfo
 
 
 SESSION_COOKIE = os.getenv("AOC_SESSION")
@@ -30,17 +31,30 @@ if len(sys.argv) != 2:
     print('expected one argument [year]')
     exit(1)
 
+skip_exists = True
+
 year = int(sys.argv[1])
 
-if not (2015 <= year <= date.today().year):
-    print(f'not a valid year, should be between 2015 and {date.today().year}')
+max_day = 25
+if year >= 2025:
+    max_day = 12
+
+today = datetime.now(ZoneInfo('America/New_York'))
+
+if year == today.year and today.month == 12:
+    # if it is currently a december and it is chosen, restrict the max value to today
+    max_day = min(max_day,today.day)
+elif not (2015 <= year <= today.year-1):
+    # otherwise, the year must be in the past
+    print(f'not a valid year, should be between 2015 and {today.year-1}')
+    exit(1)
 
 
-for day in range(1, 26):
+for day in range(1, max_day+1):
     folder = f"year{year}/day{day:02d}"
     filepath = f"{folder}/input.txt"
 
-    if os.path.exists(filepath):
+    if skip_exists and os.path.exists(filepath):
         # skip if the file exists
         print(f'Day {day}, skipping, file exists')
         continue
