@@ -2,7 +2,7 @@
 import re
 from typing import Dict, List, Set
 
-from python_utils.graph_traversals.connected_components import all_components, reachable
+from python_utils.graph_traversals.connected_components import count_components, reachable
 
 rule = re.compile('(\\d+) <-> ([0-9, ]+)')
 
@@ -29,5 +29,5 @@ nodes = set(edges.keys())
 component0 = reachable(0,lambda x: iter(edges[x]))
 print('Part 1:',len(component0))
 
-components = all_components(nodes,lambda x: iter(edges[x]))
-print('Part 2:',len(components))
+components = count_components(nodes,lambda x: iter(edges[x]))
+print('Part 2:',components)
