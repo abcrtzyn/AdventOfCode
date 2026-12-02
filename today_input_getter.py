@@ -52,7 +52,7 @@ elif year >= 2015:
 else:
     print(f'year {year} does not have an Advent of Code')
 
-folder = f"year{year}/day{day:02d}"
+folder = f"year{year}/Day{day:02d}"
 filepath = f"{folder}/input.txt"
 
 

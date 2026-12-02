@@ -51,7 +51,7 @@ elif not (2015 <= year <= today.year-1):
 
 
 for day in range(1, max_day+1):
-    folder = f"year{year}/day{day:02d}"
+    folder = f"year{year}/Day{day:02d}"
     filepath = f"{folder}/input.txt"
 
     if skip_exists and os.path.exists(filepath):
