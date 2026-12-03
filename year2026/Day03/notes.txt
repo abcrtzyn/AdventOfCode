@@ -1,0 +1,28 @@
+Find squares
+And oh my gosh I'm finding rectangles...
+
+My first idea for an algorithm would be
+For each cell (that is a tree) [r*c]
+    For each cell after in that row [1/2r]
+        for each cell after in that column [1/2c]
+            if the 4th cell is a tree
+                +1
+
+time complexity
+r*c * 1/2r * 1/2c
+O(r^2 c^2)
+
+Maybe another way to think about it is pairs in rows (or columns)
+for each row [r]
+    for each pair of trees in the row [1/2c]
+        for each row below [1/2r]
+            if both indicies in the row are trees
+                +1
+
+Okay, lets find squares now.
+There are less checks. Once we pick the pair of points in the row, we know which second row to look at.
+Much better for everyone.
+
+Part 2, I guessed this was coming.
+Relaxing the constraint. We now need to look at every pair of trees.
+Try and make a square in one direction, don't need to check the other direction.
