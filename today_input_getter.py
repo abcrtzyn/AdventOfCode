@@ -10,6 +10,7 @@
 
 from datetime import datetime
 import os
+from pathlib import Path
 import sys
 
 import urllib.request
@@ -52,9 +53,10 @@ elif year >= 2015:
 else:
     print(f'year {year} does not have an Advent of Code')
 
-folder = f"year{year}/Day{day:02d}"
-filepath = f"{folder}/input.txt"
+folder = Path(f"year{year}/Day{day:02d}")
+filepath = folder / "input.txt"
 
+folder.mkdir(parents=True, exist_ok=True)
 
 url = f"https://adventofcode.com/{year}/day/{day}/input"
 req = urllib.request.Request(url, headers={"Cookie": f"session={SESSION_COOKIE}", "User-Agent": USER_AGENT})

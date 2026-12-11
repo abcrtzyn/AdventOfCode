@@ -9,6 +9,7 @@
 
 from datetime import datetime
 import os
+from pathlib import Path
 import sys
 
 import time
@@ -51,8 +52,9 @@ elif not (2015 <= year <= today.year-1):
 
 
 for day in range(1, max_day+1):
-    folder = f"year{year}/Day{day:02d}"
-    filepath = f"{folder}/input.txt"
+    folder = Path(f"year{year}/Day{day:02d}")
+    folder.mkdir(parents=True, exist_ok=True)
+    filepath = folder / "input.txt"
 
     if skip_exists and os.path.exists(filepath):
         # skip if the file exists
